@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lisa S — Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080807;
+    --white: #f4f3ef;
+    --warm-gray: #ccc9c0;
+    --mid-gray: #7a7772;
+    --accent: #c4a45e;
+    --accent-dim: rgba(196,164,94,0.10);
+    --accent-border: rgba(196,164,94,0.28);
+    --card-bg: #0f0f0e;
+    --card-border: rgba(255,255,255,0.065);
+    --section-bg: #0c0c0b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---- PASSWORD GATE ---- */
+  #gate {
+    position: fixed;
+    inset: 0;
+    background: var(--black);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 36px;
+    transition: opacity 0.7s ease;
+  }
+  #gate.hide { opacity: 0; pointer-events: none; }
+
+  .gate-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 6vw, 64px);
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    text-align: center;
+    line-height: 1;
+  }
+  .gate-name em { color: var(--accent); font-style: normal; }
+
+  .gate-role {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    text-align: center;
+  }
+
+  #gate-form {
+    display: flex;
+    border: 1px solid var(--card-border);
+    overflow: hidden;
+  }
+  #gate-input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--white);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    padding: 15px 22px;
+    width: 240px;
+    letter-spacing: 0.12em;
+  }
+  #gate-input::placeholder { color: var(--mid-gray); }
+  #gate-btn {
+    background: var(--accent);
+    border: none;
+    color: var(--black);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 15px 24px;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-weight: 400;
+  }
+  #gate-btn:hover { background: #d4b872; }
+  #gate-error {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: #a05050;
+    letter-spacing: 0.08em;
+    min-height: 16px;
+    text-align: center;
+  }
+
+  /* ---- MAIN ---- */
+  #main {
+    opacity: 0;
+    transition: opacity 0.9s ease 0.1s;
+  }
+  #main.show { opacity: 1; }
+
+  /* ---- HEADER ---- */
+  header {
+    padding: 68px 64px 52px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 1px solid var(--card-border);
+  }
+  .hdr-left h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 4vw, 50px);
+    font-weight: 300;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+  .hdr-left h1 em { color: var(--accent); font-style: normal; }
+  .hdr-left p {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+  }
+  .hdr-right {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--mid-gray);
+    text-align: right;
+    line-height: 2;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--card-border);
+    padding: 0 64px;
+    overflow-x: auto;
+  }
+  nav a {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    text-decoration: none;
+    padding: 18px 0;
+    margin-right: 40px;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+    white-space: nowrap;
+  }
+  nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* ---- SECTION HEADER ---- */
+  .sec-header {
+    padding: 56px 64px 28px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .sec-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+  .sec-header h2 {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+  }
+  .sec-rule { flex: 1; height: 1px; background: var(--card-border); }
+
+  /* ---- BENTO GRID ---- */
+  .bento {
+    padding: 0 64px 20px;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 10px;
+  }
+
+  /* ---- CARD ---- */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    padding: 30px 30px 26px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.35s ease, transform 0.35s ease;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: cardIn 0.55s ease forwards;
+  }
+  .card:hover {
+    border-color: var(--accent-border);
+    transform: translateY(-3px);
+  }
+  @keyframes cardIn { to { opacity: 1; transform: translateY(0); } }
+
+  /* stagger delays */
+  .card:nth-child(1)  { animation-delay: 0.05s; }
+  .card:nth-child(2)  { animation-delay: 0.10s; }
+  .card:nth-child(3)  { animation-delay: 0.15s; }
+  .card:nth-child(4)  { animation-delay: 0.20s; }
+  .card:nth-child(5)  { animation-delay: 0.25s; }
+  .card:nth-child(6)  { animation-delay: 0.30s; }
+  .card:nth-child(7)  { animation-delay: 0.35s; }
+  .card:nth-child(8)  { animation-delay: 0.40s; }
+  .card:nth-child(9)  { animation-delay: 0.45s; }
+  .card:nth-child(10) { animation-delay: 0.50s; }
+  .card:nth-child(11) { animation-delay: 0.55s; }
+  .card:nth-child(12) { animation-delay: 0.60s; }
+
+  /* column spans */
+  .s-4  { grid-column: span 4; }
+  .s-5  { grid-column: span 5; }
+  .s-6  { grid-column: span 6; }
+  .s-7  { grid-column: span 7; }
+  .s-8  { grid-column: span 8; }
+  .s-12 { grid-column: span 12; }
+
+  /* ---- IMAGE SLOT ---- */
+  .img-slot {
+    width: 100%;
+    background: #161614;
+    border: 1px dashed rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: rgba(255,255,255,0.18);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .img-slot.h-xs  { height: 100px; }
+  .img-slot.h-sm  { height: 140px; }
+  .img-slot.h-md  { height: 180px; }
+  .img-slot.h-lg  { height: 220px; }
+  .img-slot.h-xl  { height: 280px; }
+  .img-slot img   {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+
+  /* ---- CARD TYPE ---- */
+  .c-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 9px;
+  }
+  .c-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 2vw, 26px);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+    margin-bottom: 5px;
+  }
+  .c-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--mid-gray);
+    letter-spacing: 0.08em;
+    margin-bottom: 18px;
+    font-weight: 300;
+  }
+
+  /* ---- META GRID ---- */
+  .meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 20px;
+    margin-top: 16px;
+  }
+  .meta.one-col { grid-template-columns: 1fr; }
+  .meta h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    margin-bottom: 5px;
+  }
+  .meta p {
+    font-size: 12.5px;
+    color: var(--warm-gray);
+    line-height: 1.58;
+    font-weight: 300;
+  }
+
+  /* ---- OUTCOME BAR ---- */
+  .outcome {
+    background: var(--accent-dim);
+    border-left: 2px solid var(--accent);
+    padding: 11px 14px;
+    margin-top: 16px;
+  }
+  .outcome p {
+    font-size: 12.5px;
+    color: var(--white);
+    line-height: 1.5;
+  }
+  .outcome strong { color: var(--accent); font-weight: 400; }
+
+  /* ---- LINKS ---- */
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .lnk {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    border: 1px solid var(--card-border);
+    padding: 5px 11px;
+    text-decoration: none;
+    transition: color 0.2s, border-color 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .lnk:hover { color: var(--accent); border-color: var(--accent-border); }
+  .lnk::after { content: '↗'; font-size: 8px; }
+
+  /* ---- BADGE ---- */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid var(--accent-border);
+    background: var(--accent-dim);
+    padding: 6px 12px;
+    margin-top: 14px;
+  }
+  .badge span {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  /* ---- CONFIDENTIAL NOTE ---- */
+  .conf {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: rgba(255,255,255,0.18);
+    letter-spacing: 0.08em;
+    margin-top: 14px;
+    padding-top: 13px;
+    border-top: 1px solid var(--card-border);
+    line-height: 1.6;
+  }
+
+  /* ---- A/B SECTION ---- */
+  .ab-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 14px 0 10px;
+  }
+  .ab-cell {
+    border: 1px solid var(--card-border);
+    padding: 14px;
+    position: relative;
+  }
+  .ab-cell.win { border-color: var(--accent-border); background: var(--accent-dim); }
+  .ab-cell-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    margin-bottom: 8px;
+  }
+  .ab-cell.win .ab-cell-label { color: var(--accent); }
+  .ab-img {
+    width: 100%;
+    height: 72px;
+    background: #1a1917;
+    border: 1px dashed rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: rgba(255,255,255,0.15);
+    margin-bottom: 8px;
+    overflow: hidden;
+    position: relative;
+  }
+  .ab-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ab-desc { font-size: 11px; color: var(--warm-gray); line-height: 1.4; }
+  .win-tag {
+    position: absolute;
+    top: -1px; right: -1px;
+    background: var(--accent);
+    color: var(--black);
+    font-family: 'DM Mono', monospace;
+    font-size: 7px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    font-weight: 400;
+  }
+
+  /* ---- CULTURAL ROW (grouped card) ---- */
+  .cultural-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .cultural-item {
+    flex: 1;
+    border: 1px solid var(--card-border);
+    padding: 14px;
+  }
+  .cultural-item h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-weight: 400;
+    margin-bottom: 4px;
+  }
+  .cultural-item p {
+    font-size: 11px;
+    color: var(--warm-gray);
+    line-height: 1.45;
+    margin-bottom: 8px;
+  }
+  .cultural-item .mini-img {
+    width: 100%;
+    height: 60px;
+    background: #161614;
+    border: 1px dashed rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 8px;
+    color: rgba(255,255,255,0.15);
+    margin-bottom: 8px;
+    overflow: hidden;
+    position: relative;
+  }
+  .cultural-item .mini-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  /* ---- PORTFOLIO NOTE ---- */
+  .port-note {
+    margin: 16px 64px 72px;
+    border: 1px solid var(--card-border);
+    padding: 28px 32px;
+    display: flex;
+    gap: 22px;
+    align-items: flex-start;
+  }
+  .port-note-icon {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    color: var(--accent);
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .port-note h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 9px;
+  }
+  .port-note p {
+    font-size: 13px;
+    color: var(--warm-gray);
+    line-height: 1.7;
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    border-top: 1px solid var(--card-border);
+    padding: 26px 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--mid-gray);
+    letter-spacing: 0.1em;
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 900px) {
+    .s-4, .s-5, .s-6, .s-7, .s-8 { grid-column: span 12; }
+    header, .sec-header, .bento, nav, .port-note, footer { padding-left: 24px; padding-right: 24px; }
+    header { flex-direction: column; gap: 20px; align-items: flex-start; }
+    .hdr-right { text-align: left; }
+    .cultural-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PASSWORD GATE -->
+<div id="gate">
+  <p class="gate-name">Lisa <em>S.</em></p>
+  <p class="gate-role">Creative Strategy &nbsp;·&nbsp; Original Programming &nbsp;·&nbsp; Apple Sports</p>
+  <div id="gate-form">
+    <input id="gate-input" type="password" placeholder="Password" autocomplete="off" />
+    <button id="gate-btn" onclick="checkPw()">Enter</button>
+  </div>
+  <p id="gate-error"></p>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+
+  <header>
+    <div class="hdr-left">
+      <h1>Lisa <em>S.</em></h1>
+      <p>Creative Strategy &nbsp;·&nbsp; Original Programming &nbsp;·&nbsp; GTM</p>
+    </div>
+    <div class="hdr-right">
+      Apple TV+ &nbsp;·&nbsp; Meta Quest &nbsp;·&nbsp; Instagram &nbsp;·&nbsp; Lyft
+    </div>
+  </header>
+
+  <nav>
+    <a href="#apple">Work at Apple Sports</a>
+    <a href="#with-apple">Work with Apple</a>
+    <a href="#meta">Meta</a>
+    <a href="#lyft">Lyft</a>
+    <a href="#instagram">Instagram</a>
+  </nav>
+
+
+  <!-- =============================================
+       SECTION 1 — WORK AT APPLE SPORTS
+  ============================================= -->
+  <div class="sec-header" id="apple">
+    <span class="sec-num">01</span>
+    <h2>Work at Apple Sports</h2>
+    <div class="sec-rule"></div>
+  </div>
+
+  <div class="bento">
+
+    <!-- SPORTS SYSTEM REDESIGN — HERO CARD -->
+    <div class="card s-12">
+      <div class="c-tag">Apple TV+ · Platform-Wide Initiative</div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start;">
+        <div>
+          <div class="c-title">Sports System Redesign</div>
+          <div class="c-sub">140+ Sports · Full Platform · Apple TV+</div>
+          <div class="meta one-col">
+            <div>
+              <h4>The Problem</h4>
+              <p>Apple TV+ had a visible quality gap between first-party sports content (MLS, F1, MLB) and the 140+ third-party sports that also lived on the platform. The rest of sports looked like an afterthought next to what Apple was building itself.</p>
+            </div>
+            <div>
+              <h4>The Approach</h4>
+              <p>Led the strategy and creative direction for a full redesign of the Apple TV sports system — every sport, every surface. Introduced a unified treatment: team vs. team with flag-like animation over the image. Upgraded sport icons for fallback states. Raised the visual floor across all 140+ sports so the entire platform reads at the same quality level.</p>
+            </div>
+          </div>
+          <div class="outcome">
+            <p>Closed the quality gap between 1st and 3rd party content. Any sport that appears on Apple TV now gets the same visual treatment as a first-party property. <strong>Fan-forward and platform-wide.</strong></p>
+          </div>
+          <p class="conf">Internal initiative. Visuals available upon request.</p>
+        </div>
+        <div>
+          <div class="img-slot h-xl">
+            <span>Drop image here</span>
+          </div>
+          <div class="img-slot h-sm" style="margin-bottom:0">
+            <span>Drop image here</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- F1 Creative Look -->
+    <div class="card s-6">
+      <div class="c-tag">Apple TV+ · Formula 1</div>
+      <div class="c-title">F1 Creative Identity</div>
+      <div class="c-sub">Full Season Art Direction</div>
+      <div class="img-slot h-lg">
+        <span>Drop image here</span>
+      </div>
+      <div class="meta one-col">
+        <div>
+          <h4>The Work</h4>
+          <p>Led creative strategy and art direction for the F1 visual identity across Apple TV+ for the full season. Set the look, the hierarchy, and the visual tone for how Formula 1 shows up on the platform — across every race weekend, every surface.</p>
+        </div>
+      </div>
+      <p class="conf">Internal files. Examples available online and upon request.</p>
+    </div>
+
+    <!-- MLS S3 Rebrand -->
+    <div class="card s-6">
+      <div class="c-tag">Apple TV+ · MLS</div>
+      <div class="c-title">MLS Season 3 Rebrand</div>
+      <div class="c-sub">Graphics Package · Season-Wide Brand System</div>
+      <div class="img-slot h-lg">
+        <span>Drop image here</span>
+      </div>
+      <div class="meta one-col">
+        <div>
+          <h4>The Work</h4>
+          <p>Led creative strategy for the full MLS Season 3 rebrand — the graphics package, the visual language, the season-wide brand system. Built the aesthetic framework that carried MLS through the entire season on Apple TV+.</p>
+        </div>
+      </div>
+      <p class="conf">Internal files. Examples available online and upon request.</p>
+    </div>
+
+    <!-- MLS Playoffs and Championship -->
+    <div class="card s-5">
+      <div class="c-tag">Apple TV+ · MLS</div>
+      <div class="c-title">MLS Playoffs and Championship</div>
+      <div class="c-sub">October + December Launch Creative</div>
+      <div class="img-slot h-md">
+        <span>Drop image here</span>
+      </div>
+      <div class="meta one-col">
+        <div>
+          <h4>The Work</h4>
+          <p>Led creative strategy for the MLS Playoffs and Championship launch moments. Championship launch video was featured in the Apple Sports showcase for MLS Championship.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- MLS Season Pass -->
+    <div class="card s-7">
+      <div class="c-tag">Apple TV+ · MLS Season Pass</div>
+      <div class="c-title">MLS Season Pass</div>
+      <div class="c-sub">Subscription Artwork · Fan-First Creative</div>
+      <div class="img-slot h-md">
+        <span>Drop image here</span>
+        <!-- <img src="mls-season-pass.jpg" alt="MLS Season Pass"> -->
+      </div>
+      <div class="meta">
+        <div>
+          <h4>The Problem</h4>
+          <p>Fans didn't understand what the product included. Blackout confusion was undermining conversion.</p>
+        </div>
+        <div>
+          <h4>The Approach</h4>
+          <p>Led creative strategy to consolidate all 29 club logos into a single asset with one message: every club, every match, no blackouts. Clarity over complexity.</p>
+        </div>
+      </div>
+      <div class="outcome">
+        <p>Live in a prominent placement within the Apple TV app. Badge recognition over abstraction — solving the fan's real objection in a single image.</p>
+      </div>
+    </div>
+
+    <!-- A/B Test -->
+    <div class="card s-6">
+      <div class="c-tag">Apple TV+ · MLS · First A/B Test</div>
+      <div class="c-title">Creative A/B Test</div>
+      <div class="c-sub">MLS Season Pass Upsell Artwork</div>
+      <div class="ab-grid">
+        <div class="ab-cell win">
+          <div class="win-tag">Winner</div>
+          <div class="ab-cell-label">Plan of Record</div>
+          <div class="ab-img">
+            <span>Messi POR</span>
+            <!-- <img src="ab-por.jpg" alt="Messi POR"> -->
+          </div>
+          <div class="ab-desc">Player-forward image with Messi</div>
+        </div>
+        <div class="ab-cell">
+          <div class="ab-cell-label">Treatment</div>
+          <div class="ab-img">
+            <span>All Teams</span>
+            <!-- <img src="ab-treatment.jpg" alt="All teams"> -->
+          </div>
+          <div class="ab-desc">All team logos, no player faces</div>
+        </div>
+      </div>
+      <div class="outcome">
+        <p>POR (Messi) delivered a <strong>7.6% higher relative difference</strong> in impressed-to-tapped ratio in the epic state upsell artwork. <strong>First A/B creative test</strong> run for Apple Sports.</p>
+      </div>
+    </div>
+
+    <!-- Messaging Hierarchy -->
+    <div class="card s-6">
+      <div class="c-tag">Apple TV+ · MLS</div>
+      <div class="c-title">Messaging Hierarchy</div>
+      <div class="c-sub">Showcase Artwork · Sunday Night Soccer</div>
+      <div class="img-slot h-md">
+        <span>Drop image here</span>
+      </div>
+      <div class="meta one-col">
+        <div>
+          <h4>The Work</h4>
+          <p>Led the strategy behind showcase artwork layout and information hierarchy — how to surface the right brand signals and eventize the premier game of the week. Framework became the operating approach for how Apple Sports elevates branded games across the platform.</p>
+        </div>
+      </div>
+      <p class="conf">Internal files. Visuals available upon request.</p>
+    </div>
+
+  </div><!-- /bento s1 -->
+
+
+  <!-- =============================================
+       SECTION 2 — WORK WITH APPLE (Lyft)
+  ============================================= -->
+  <div class="sec-header" id="with-apple">
+    <span class="sec-num">02</span>
+    <h2>Work With Apple</h2>
+    <div class="sec-rule"></div>
+  </div>
+
+  <div class="bento">
+
+    <!-- Siri x The Rock -->
+    <div class="card s-12">
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start;">
+        <div>
+          <div class="c-tag">Lyft · Apple Partnership</div>
+          <div class="c-title">Siri x The Rock x Lyft</div>
+          <div class="c-sub">Global Campaign · Apple Watch · WWDC</div>
+          <div class="meta">
+            <div>
+              <h4>The Problem</h4>
+              <p>Turn Lyft's Apple integrations into cultural moments, not just feature announcements.</p>
+            </div>
+            <div>
+              <h4>The Approach</h4>
+              <p>Wrote and pitched App Store creative. Built the Siri use case ("Get me a Lyft to SFO"). Managed WWDC on-stage demo. Part of the Siri x The Rock global campaign for Apple Watch.</p>
+            </div>
+          </div>
+          <div class="outcome">
+            <p>On stage at WWDC and in The Rock's global Apple campaign — Lyft as a first-party Siri integration at launch of SiriKit for iOS 10.</p>
+          </div>
+          <div class="links">
+            <a class="lnk" href="https://www.youtube.com/watch?v=gRftq2nHHwQ" target="_blank">Siri x The Rock</a>
+            <a class="lnk" href="https://www.youtube.com/watch?v=n5jXg_NNiCA" target="_blank">WWDC (56:40)</a>
+            <a class="lnk" href="https://siliconangle.com/2016/09/02/first-siri-enabled-apps-for-ios-10-using-sirikit-uber-cisco-spark-whatsapp-more/" target="_blank">SiriKit Launch</a>
+          </div>
+        </div>
+        <div>
+          <div class="img-slot h-xl">
+            <span>Drop image here</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /bento s2 -->
+
+
+  <!-- =============================================
+       SECTION 3 — META
+  ============================================= -->
+  <div class="sec-header" id="meta">
+    <span class="sec-num">03</span>
+    <h2>Meta</h2>
+    <div class="sec-rule"></div>
+  </div>
+
+  <div class="bento">
+
+    <!-- BIG VR Concert -->
+    <div class="card s-8">
+      <div class="c-tag">Meta Quest · Horizon Worlds</div>
+      <div class="c-title">The Notorious B.I.G.</div>
+      <div class="c-sub">Sky's The Limit — VR Concert Experience</div>
+      <div class="img-slot h-xl">
+        <span>Drop image here</span>
+      </div>
+      <div class="meta">
+        <div>
+          <h4>The Problem</h4>
+          <p>Establish Horizon Worlds as a home for cultural, artist-led experiences at the highest quality level.</p>
+        </div>
+        <div>
+          <h4>The Approach</h4>
+          <p>Led GTM strategy and creative messaging. Coordinated the estate, agents, talent, production partners, and internal leadership — from concept through cross-platform launch.</p>
+        </div>
+      </div>
+      <div class="badge">
+        <span>Emmy Nomination &nbsp;·&nbsp; Outstanding Emerging Media Program &nbsp;·&nbsp; 2023</span>
+      </div>
+      <div class="links">
+        <a class="lnk" href="https://www.youtube.com/watch?v=S2DsIhFSGxc" target="_blank">Sizzle</a>
+        <a class="lnk" href="https://www.televisionacademy.com/shows/notorious-big-skys-limit-vr-concert-experience" target="_blank">Emmy Nomination</a>
+      </div>
+    </div>
+
+    <!-- NBA in VR -->
+    <div class="card s-4">
+      <div class="c-tag">Meta Quest · Sports</div>
+      <div class="c-title">NBA in VR</div>
+      <div class="c-sub">xStadium</div>
+      <div class="img-slot h-lg">
+        <span>Drop image here</span>
+      </div>
+      <div class="meta one-col">
+        <div>
+          <h4>The Work</h4>
+          <p>Led GTM and creative for the NBA xStadium VR experience. Launched the Avatar store in partnership with the NBA, bringing 52 live games to VR for the first time.</p>
+        </div>
+      </div>
+      <div class="links">
+        <a class="lnk" href="https://www.facebook.com/MetaQuestVR/videos/watch-the-nba-in-vr/953366611983645/" target="_blank">NBA in VR</a>
+        <a class="lnk" href="https://techcrunch.com/2023/01/23/meta-partnership-nba-offer-52-games-vr/" target="_blank">TechCrunch</a>
+      </div>
+    </div>
+
+    <!-- Cultural Programming (grouped) -->
+    <div class="card s-12">
+      <div class="c-tag">Meta Quest · Cultural Programming</div>
+      <div class="c-title">Cultural Programming</div>
+      <div class="c-sub">MLK · Artemis · Chance the Rapper — Shows craft, range, and subject matter breadth</div>
+      <div class="cultural-row">
+        <div class="cultural-item">
+          <div class="mini-img">
+            <span>Drop image</span>
+          </div>
+          <h4>MLK in VR</h4>
+          <p>Immersive tribute experience honoring Dr. Martin Luther King Jr.</p>
+          <div class="links" style="margin-top:8px">
+            <a class="lnk" href="https://www.facebook.com/reel/1235052664024442" target="_blank">Watch</a>
+          </div>
+        </div>
+        <div class="cultural-item">
+          <div class="mini-img">
+            <span>Drop image</span>
+          </div>
+          <h4>Artemis</h4>
+          <p>NASA Artemis I launch experience — brought the first crewed Moon mission to VR.</p>
+          <div class="links" style="margin-top:8px">
+            <a class="lnk" href="https://www.youtube.com/watch?v=jcl3HqL-hDg" target="_blank">Watch</a>
+            <a class="lnk" href="https://www.meta.com/blog/nasa-artemis-i-launch/" target="_blank">Meta Blog</a>
+          </div>
+        </div>
+        <div class="cultural-item">
+          <div class="mini-img">
+            <span>Drop image</span>
+          </div>
+          <h4>Chance the Rapper</h4>
+          <p>Holiday concert experience — original programming for the platform.</p>
+          <div class="links" style="margin-top:8px">
+            <a class="lnk" href="https://www.youtube.com/watch?v=_O2KDIvExZY" target="_blank">Watch</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /bento s3 -->
+
+
+  <!-- =============================================
+       SECTION 4 — LYFT
+  ============================================= -->
+  <div class="sec-header" id="lyft">
+    <span class="sec-num">04</span>
+    <h2>Lyft</h2>
+    <div class="sec-rule"></div>
+  </div>
+
+  <div class="bento">
+
+    <!-- Google Maps x Lyft -->
+    <div class="card s-6">
+      <div class="c-tag">Lyft · Google Maps</div>
+      <div class="c-title">Google Maps x Lyft</div>
+      <div class="c-sub">Platform Integration · GTM Lead</div>
+      <div class="img-slot h-md">
+        <span>Drop image here</span>
+      </div>
+      <div class="meta one-col">
+        <div>
+          <h4>The Work</h4>
+          <p>Led end-to-end deal structuring for the Google Maps integration from commercial discussions through technical integration and GTM launch. Negotiated API access, data sharing, and revenue attribution. Largest single contributor to Lyft's new user growth.</p>
+        </div>
+      </div>
+      <div class="outcome">
+        <p><strong>41% of new user acquisition.</strong> App Store rank: #250 to #4.</p>
+      </div>
+    </div>
+
+    <!-- Lyft x Starbucks -->
+    <div class="card s-6">
+      <div class="c-tag">Lyft · Partnership</div>
+      <div class="c-title">Lyft x Starbucks</div>
+      <div class="c-sub">Morning Loyalty Campaign</div>
+      <div class="img-slot h-md">
+        <span>Drop image here</span>
+      </div>
+      <div class="meta">
+        <div>
+          <h4>The Problem</h4>
+          <p>Boost AM ride volume (5–10am) by embedding Lyft inside an existing daily loyalty behavior.</p>
+        </div>
+        <div>
+          <h4>The Approach</h4>
+          <p>Led offer strategy, logic, messaging, and execution. 125 stars for the first ride, 5 stars every weekday morning. Creative across both apps, push, and email.</p>
+        </div>
+      </div>
+      <div class="links">
+        <a class="lnk" href="https://archive.nytimes.com/bits.blogs.nytimes.com/2015/07/22/starbucks-pairs-up-with-lyft-on-loyalty-program/" target="_blank">New York Times</a>
+      </div>
+    </div>
+
+    <!-- Lyft x Alexa -->
+    <div class="card s-6">
+      <div class="c-tag">Lyft · Amazon Alexa</div>
+      <div class="c-title">Lyft x Amazon Alexa</div>
+      <div class="c-sub">Voice Integration · Product Lead</div>
+      <div class="img-slot h-md">
+        <span>Drop image here</span>
+      </div>
+      <div class="meta one-col">
+        <div>
+          <h4>The Work</h4>
+          <p>Served as product manager for the Lyft x Amazon Alexa integration — one of the first ride-hailing voice integrations. Led end-to-end from partnership through product build and launch.</p>
+        </div>
+      </div>
+      <div class="links">
+        <a class="lnk" href="https://www.buzzfeednews.com/article/priya/now-you-can-ask-alexa-to-order-your-lyft" target="_blank">BuzzFeed News</a>
+      </div>
+    </div>
+
+  </div><!-- /bento s4 -->
+
+
+  <!-- =============================================
+       SECTION 5 — INSTAGRAM
+  ============================================= -->
+  <div class="sec-header" id="instagram">
+    <span class="sec-num">05</span>
+    <h2>Instagram</h2>
+    <div class="sec-rule"></div>
+  </div>
+
+  <div class="bento">
+
+    <!-- Reels Launch -->
+    <div class="card s-6">
+      <div class="c-tag">Instagram · Product Launch</div>
+      <div class="c-title">Instagram Reels</div>
+      <div class="c-sub">Global Product Launch</div>
+      <div class="img-slot h-md">
+        <span>Drop image here</span>
+      </div>
+      <div class="meta one-col">
+        <div>
+          <h4>The Work</h4>
+          <p>Part of the team that built the creator infrastructure and content frameworks that supported the global Reels launch — including the taxonomy, classification systems, and creator insights that powered targeting, seeding, and product decisions at scale.</p>
+        </div>
+      </div>
+      <div class="links">
+        <a class="lnk" href="https://about.instagram.com/blog/announcements/introducing-instagram-reels-announcement" target="_blank">Launch Announcement</a>
+      </div>
+    </div>
+
+  </div><!-- /bento s5 -->
+
+
+  <!-- PORTFOLIO NOTE -->
+  <div class="port-note">
+    <div class="port-note-icon">*</div>
+    <div>
+      <h4>A note on this work</h4>
+      <p>As a creative strategist, my role is developing the concept, setting the principles, writing the brief, and shaping the work through judgment and critique — not executing the design itself. The strongest Apple TV+ work lives inside Apple's internal systems and isn't in a shareable portfolio. That is precisely what it means to have built it there. For the Meta Quest experiences: the craft requires a headset to experience as intended. What's linkable here is marketing sizzle cut for 16:9 — not the full story. Happy to walk through any of it directly.</p>
+    </div>
+  </div>
+
+  <footer>
+    <p>Lisa S. — Selected Work</p>
+    <p>For context on any project, reach out directly.</p>
+  </footer>
+
+</div><!-- /main -->
+
+<script>
+  const PW = "applesports";
+
+  document.getElementById('gate-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') checkPw();
+  });
+
+  function checkPw() {
+    const val = document.getElementById('gate-input').value;
+    if (val === PW) {
+      const gate = document.getElementById('gate');
+      gate.classList.add('hide');
+      setTimeout(() => {
+        gate.style.display = 'none';
+        document.getElementById('main').classList.add('show');
+      }, 750);
+    } else {
+      const err = document.getElementById('gate-error');
+      err.textContent = 'Incorrect password.';
+      document.getElementById('gate-input').value = '';
+      setTimeout(() => err.textContent = '', 2800);
+    }
+  }
+</script>
+
+</body>
+</html>
